@@ -11,6 +11,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="찹쌀이 산책">
 <title>찹쌀이 산책 대작전</title>
+<meta name="description" content="찹쌀이·뽀찌와 산책하고 멍팡·사천성·오목까지! 지금 기록에 도전하세요 🐾">
+<meta property="og:type" content="website">
+<meta property="og:title" content="찹쌀이 산책 대작전 🐾">
+<meta property="og:description" content="강아지 산책 · 멍팡 · 멍멍 사천성 · 오목! 지금 기록에 도전하세요 💪">
+<meta property="og:image" content="https://gilded-begonia-f70f54.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gilded-begonia-f70f54.netlify.app/">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 /* 애니풍 2D 게임 UI. 배경은 AI 일러스트, 캐릭터는 캔버스 벡터 */
@@ -98,7 +106,7 @@ canvas{display:block}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 </style>
 <section class="screen" id="walk">
-  <div class="hud"><span class="chip" id="hearts"></span><span class="chip" id="mapChip"></span><span class="sp"></span><span class="chip">⭐ <b id="hudPts">0</b></span><button id="musicBtn" aria-label="음악 켜기/끄기">🎵</button><button id="pauseBtn" aria-label="일시정지">⏸</button></div>
+  <div class="hud"><span class="chip" id="hearts"></span><span class="chip" id="mapChip"></span><span class="sp"></span><span class="chip">🐾 <b id="hudPts">0</b>점</span><button id="musicBtn" aria-label="음악 켜기/끄기">🎵</button><button id="pauseBtn" aria-label="일시정지">⏸</button></div>
   <div id="prog"><div id="progFill"></div><span id="progBoss">👑</span></div>
   <div id="stage">
     <canvas id="cv"></canvas>
@@ -168,12 +176,12 @@ canvas{display:block}
 .playB .pi{font-size:28px}.playB small{font-size:11.5px;opacity:.75;line-height:1.35}
 </style>
 <section class="screen" id="mini">
-  <div class="mHead"><button id="mBack" aria-label="그만하기">←</button><b id="mTitle"></b><span class="chip">⭐ <b id="mScore">0</b></span><span class="chip">⏱ <b id="mTime">60</b></span></div>
+  <div class="mHead"><button id="mBack" aria-label="그만하기">←</button><b id="mTitle"></b><span class="chip">🏅 <b id="mScore">0</b></span><span class="chip">⏱ <b id="mTime">60</b></span></div>
   <div id="mBar"><i id="mBarI"></i></div>
   <div id="mInfo"></div>
   <div id="mBoardWrap"><div id="mBoard"></div><svg id="mPath"></svg></div>
   <div id="mTools"></div>
-  <div id="mOver"><div class="card"><h3 id="mOvT"></h3><div id="mOvRows"></div><button class="big" id="mShare" style="margin-top:12px;background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none">💬 카톡으로 자랑하기</button><div class="pair" style="margin-top:14px"><button class="big alt" id="mHome">집으로</button><button class="big" id="mAgain">한 번 더!</button></div></div></div>
+  <div id="mOver"><div class="card"><h3 id="mOvT"></h3><div id="mOvRows"></div><div id="mShare" style="margin-top:12px"><button class="big" id="mShareL" style="background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none;font-size:19px">💬 카톡으로 자랑하기 (링크)</button><button class="sbtn" id="mShareC" style="margin-top:10px;width:100%">🖼 기록 카드 이미지로 보내기</button></div><div class="pair" style="margin-top:14px"><button class="big alt" id="mHome">집으로</button><button class="big" id="mAgain">한 번 더!</button></div></div></div>
 </section>
 <section class="screen" id="result">
   <h2 id="resTitle">산책 끝! 🏠</h2>
@@ -866,7 +874,7 @@ function ev(type,n){
 }
 function checkAch(){ACH.forEach(a=>{if(!save.ach[a.id]&&a.f()){save.ach[a.id]=1;save.coins+=a.rw;toast('🏅 업적 달성 「'+a.n+'」 +'+a.rw+'원')}});dots()}
 let lvQ=[];
-function addExp(n){save.exp+=Math.round(n);while(save.exp>=expNeed(save.lv)){save.exp-=expNeed(save.lv);save.lv++;save.coins+=save.lv*20;lvQ.push({lv:save.lv})}checkAch()}
+function addExp(n){save.exp+=Math.round(n);while(save.exp>=expNeed(save.lv)){save.exp-=expNeed(save.lv);save.lv++;save.coins+=save.lv*10;lvQ.push({lv:save.lv})}checkAch()}
 function showLv(){if(!lvQ.length)return;const q=lvQ.shift(),love=!!q.love,n=love?q.love:q.lv;$('lvup').classList.toggle('love',love);$('lvupT').textContent=love?'친밀도 UP!':'LEVEL UP!';$('lvupL').textContent=love?'🤝 친밀도 Lv.':'Lv.';$('lvupN').textContent=n;$('lvup').classList.add('on');beepSeq(love?[659,784,988,1318]:[523,659,784,1046],.09);setTimeout(()=>{$('lvup').classList.remove('on');toast(love?'🤝 @W·@D 「'+loveTitle(n)+'」! 용돈 +'+n*30+'원'+(n%2===0?' · 🎁 상자':''):'🎉 Lv.'+n+' 달성! 용돈 +'+n*20+'원');setTimeout(showLv,400)},2000)}
 function seeDex(id){if(!save.dex[id]){save.dex[id]=0}save.dex[id]++}
 
@@ -1190,7 +1198,7 @@ function endWalk(){bgmStop();
   const s=G,p=s.p,dist=Math.floor(s.dist),items=(save.head?1:0)+(save.body?1:0),map=MAPS[s.map];
   const base=s.pts+dist+(s.bossWin?150:0),mult=1+(p.paw?.1:0)+items*.05+save.lv*.02+(save.mom.mood>=70?.1:0)+save.mom.lv*.01;let total=Math.round(base*mult);
   const bonus=save.clean>=70?Math.round(total*.2):0;total+=bonus;
-  save.points+=total;save.walks++;save.best=Math.max(save.best,dist);ev('dist',dist);
+  const ptsW=Math.max(1,Math.round(total/10));save.points+=ptsW;save.walks++;save.best=Math.max(save.best,dist);ev('dist',dist);
   save.hunger=clamp(save.hunger-15,0,100);save.clean=clamp(save.clean-12,0,100);save.happy=clamp(save.happy+5+s.meets*5,0,100);save.health=clamp(save.health-4,0,100);
   const expG=Math.round(dist*.5+s.coins+(s.bossWin?120:0)+s.meets*10);
   const lv0=save.lv;
@@ -1198,7 +1206,7 @@ function endWalk(){bgmStop();
   addExp(expG);persist();
   const rows=[['걸은 거리',dist+'m'+(dist>=save.best&&dist>0?' 🏆':'')],['발자국 코인',s.coins+'개'],['피한 강아지',s.dodged+'마리'],['@F 만남',s.meets+'번']];
   if(s.bossWin)rows.push(['👑 '+map.bossName,'진정 성공! +150 · 🎁']);else if(s.boss)rows.push(['👑 '+map.bossName,'아깝다…']);
-  rows.push(['레벨·개인기·옷·@W 보너스','x'+mult.toFixed(2)]);save.mom.mood=clamp(save.mom.mood-8,0,100);if(bonus)rows.push(['뽀송뽀송 보너스','+'+bonus]);rows.push(['받은 포인트','⭐ '+total]);
+  rows.push(['레벨·개인기·옷·@W 보너스','x'+mult.toFixed(2)]);save.mom.mood=clamp(save.mom.mood-8,0,100);if(bonus)rows.push(['뽀송뽀송 보너스','+'+bonus]);rows.push(['산책 점수',total+'점']);rows.push(['받은 포인트','⭐ '+ptsW+' <small style="opacity:.6">(10점=⭐1)</small>']);
   $('resRows').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
   $('resTitle').textContent=s.bossWin?'보스 진정 성공! 🎉':'산책 끝! 🏠';
   $('resExp').innerHTML='<div class="expRow"><span class="lvb">Lv.'+save.lv+'</span><div class="expBar"><i id="resExpI"></i></div><span>+'+expG+' EXP</span></div>';
@@ -1316,7 +1324,7 @@ function renderTab(){
     h+='<div class="card"><div class="sec" style="margin-top:0">📜 오늘의 퀘스트 <small>다 받으면 🎁 상자</small></div>';
     dq.forEach((q,i)=>{const d=QPOOL.find(z=>z.id===q.id);h+='<div class="quest"><div class="qt">'+d.t.replace('{n}',q.n)+'<small>보상 💰'+d.rw+' · EXP '+d.rw+'</small><div class="bar2"><i style="width:'+(q.p/q.n*100)+'%"></i></div></div><button data-q="'+i+'" '+(q.done&&!q.cl?'':'disabled')+'>'+(q.cl?'완료':q.done?'받기':q.p+'/'+q.n)+'</button></div>'});
     h+='</div>';
-    h+='<div class="card"><div class="sec" style="margin-top:0">🎮 놀이터 <small>점수만큼 ⭐ 포인트</small></div><div class="playG"><button class="playB press" data-play="pang"><span class="pi">🐾</span><b>멍팡</b><small>애니팡처럼 강아지 3마리 맞추기<br>최고 '+((save.mini||{}).pangBest||0)+'점</small></button><button class="playB press" data-play="sich"><span class="pi">🀄</span><b>멍멍 사천성</b><small>같은 그림 짝 이어서 없애기<br>최고 '+((save.mini||{}).sichBest||0)+'점</small></button><button class="playB press" data-play="omok" style="grid-column:1/3"><span class="pi">⚫</span><b>멍멍 오목</b><small>시바 대장이랑 오목 한 판 · '+((save.mini||{}).omokWin||0)+'승</small></button></div></div>';
+    h+='<div class="card"><div class="sec" style="margin-top:0">🎮 놀이터 <small>점수에 따라 ⭐ 포인트</small></div><div class="playG"><button class="playB press" data-play="pang"><span class="pi">🐾</span><b>멍팡</b><small>애니팡처럼 강아지 3마리 맞추기<br>최고 '+((save.mini||{}).pangBest||0)+'점</small></button><button class="playB press" data-play="sich"><span class="pi">🀄</span><b>멍멍 사천성</b><small>같은 그림 짝 이어서 없애기<br>최고 '+((save.mini||{}).sichBest||0)+'점</small></button><button class="playB press" data-play="omok" style="grid-column:1/3"><span class="pi">⚫</span><b>멍멍 오목</b><small>시바 대장이랑 오목 한 판 · '+((save.mini||{}).omokWin||0)+'승</small></button></div></div>';
     h+='<div class="card"><div class="wallet"><span>⭐ 포인트 <b>'+save.points+'</b></span><span>→</span><span>💰 용돈 <b>'+save.coins+'</b></span></div>';
     h+='<button class="exch press" id="exch">포인트 용돈으로 바꾸기 💰</button><div class="hint">1포인트 = 1원 · 가끔 @D가 1.5배로 쳐줘요</div></div>';
     h+='<div class="card">'+STATS.map(s=>{const v=Math.round(save[s[0]]);return'<div class="stat"><span>'+s[1]+'</span><div class="bar2"><i class="'+(v<30?'low':'')+'" style="width:'+v+'%"></i></div><em>'+v+'</em></div>'}).join('')+'</div>';
@@ -1459,8 +1467,8 @@ function renderBook(){
 let gachaRes=null;
 function rollGacha(){
   const r=Math.random(),own=id=>save.owned.indexOf(id)>=0;
-  if(r<.09){const pool=ALLITEMS.filter(i=>i.gacha&&!own(i.id));if(pool.length){const it=pick(pool);return{rar:'leg',item:it}}return{rar:'leg',coins:300}}
-  if(r<.4){const pool=ALLITEMS.filter(i=>!i.gacha&&!own(i.id));if(pool.length)return{rar:'rare',item:pick(pool)};return{rar:'rare',coins:150}}
+  if(r<.09){const pool=ALLITEMS.filter(i=>i.gacha&&!own(i.id));if(pool.length){const it=pick(pool);return{rar:'leg',item:it}}return{rar:'leg',coins:150}}
+  if(r<.4){const pool=ALLITEMS.filter(i=>!i.gacha&&!own(i.id));if(pool.length)return{rar:'rare',item:pick(pool)};return{rar:'rare',coins:60}}
   return pick([{rar:'com',coins:Math.round(rnd(60,120))},{rar:'com',exp:60},{rar:'com',snack:1}]);
 }
 function openGacha(){
@@ -1578,18 +1586,25 @@ function recordCard(){
   const im=new Image();im.src=mIcon('chap');
   return new Promise(res=>{im.onload=()=>{c.drawImage(im,250,220,220,220);
     c.fillStyle='#3b2633';c.font='bold 86px Jua, sans-serif';
-    if(M.game==='omok'){c.fillText(M.win?'승리! 🏆':'아깝다! 😅',360,530);c.font='34px Jua, sans-serif';c.fillStyle='#6b5a70';c.fillText('시바 대장과 오목 '+(M.win?M.moves+'수 만에 승리':'대결'),360,590)}
-    else{c.fillText(M.score+'점',360,530);c.font='34px Jua, sans-serif';c.fillStyle='#6b5a70';c.fillText('최고 기록 '+Math.max(M.score,save.mini[M.game+'Best']||0)+'점',360,590)}
-    c.fillStyle='#ff7f9f';c.font='28px Jua, sans-serif';c.fillText('나도 해볼래? 🐾',360,645);res(cv)};im.onerror=()=>res(cv)});
+    if(M.game==='omok'){c.fillText(M.win?'승리! 🏆':'아깝다! 😅',360,520);c.font='34px Jua, sans-serif';c.fillStyle='#6b5a70';c.fillText('시바 대장과 오목 '+(M.win?Math.ceil(M.moves/2)+'수 만에 승리':'대결'),360,578)}
+    else{c.fillText(M.score+'점',360,520);c.font='34px Jua, sans-serif';c.fillStyle='#6b5a70';c.fillText('최고 기록 '+Math.max(M.score,save.mini[M.game+'Best']||0)+'점',360,578)}
+    c.fillStyle='#ff5c84';c.font='bold 34px Jua, sans-serif';c.fillText('지금 기록에 도전하세요! 💪',360,640);c.fillStyle='#9a879d';c.font='22px Jua, sans-serif';c.fillText('gilded-begonia-f70f54.netlify.app',360,668);res(cv)};im.onerror=()=>res(cv)});
 }
-async function shareRecord(){
-  const url=location.origin+location.pathname.replace(/index\.html$/,'');
-  const text=M.game==='omok'?'🐾 '+N('@P')+'가 멍멍 오목에서 시바 대장을 '+(M.win?'이겼어요! 🏆':'상대했어요!')+' 나도 해볼래? 👉 '+url:'🐾 '+GNAME[M.game]+' '+M.score+'점 달성! (최고 '+Math.max(M.score,save.mini[M.game+'Best']||0)+'점) 나도 해볼래? 👉 '+url;
-  try{const cv=await recordCard();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'chapssal-record.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text});return}
-    if(navigator.share){await navigator.share({text:text});return}
+const GAME_URL='https://gilded-begonia-f70f54.netlify.app/';
+function shareText(){
+  const best=Math.max(M.score,save.mini[M.game+'Best']||0);
+  const head=M.game==='omok'?'🐾 '+N('@P')+'가 멍멍 오목에서 시바 대장을 이겼어요! 🏆':'🐾 '+GNAME[M.game]+' '+M.score+'점 달성! (최고 '+best+'점)';
+  return head+'\n지금 기록에 도전하세요! 💪\n\n👉 게임 설치: '+GAME_URL+'\n(링크 열고 「홈 화면에 추가」하면 앱처럼 설치돼요)';
+}
+async function shareRecord(card){
+  const text=shareText();
+  try{
+    if(card){const cv=await recordCard();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'chapssal-record.png',{type:'image/png'});
+      try{await navigator.clipboard.writeText(text)}catch(e){}
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});toast('📋 설치 링크도 복사해 뒀어요. 카톡에 붙여넣어 주세요');return}}
+    else if(navigator.share){await navigator.share({text:text});return}
   }catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(text);toast('📋 자랑 문구를 복사했어요! 카톡에 붙여넣어 보내세요')}catch(e){toast(text)}
+  try{await navigator.clipboard.writeText(text);toast('📋 자랑 문구와 설치 링크를 복사했어요! 카톡에 붙여넣어 보내세요')}catch(e){toast(text)}
 }
 /* ================= 팡! 효과음 ================= */
 function popSfx(combo,big){if(!ac)return;try{const t=ac.currentTime,len=big?.32:.12,buf=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate),d=buf.getChannelData(0);
@@ -1683,7 +1698,7 @@ function mEnd(win){
   if(M.over)return;M.over=true;bgmStop();
   const key=M.game+'Best',best=save.mini[key]||0,nb=M.score>best;if(nb)save.mini[key]=M.score;
   if(M.game==='omok'){save.mini.omokPlay=(save.mini.omokPlay||0)+1;if(win)save.mini.omokWin=(save.mini.omokWin||0)+1}
-  const pts=M.game==='omok'?(win?100:20):Math.min(M.game==='pang'?150:200,Math.floor(M.score/(M.game==='pang'?25:12)));
+  const pts=M.game==='omok'?(win?40:5):Math.min(M.game==='pang'?40:50,Math.floor(M.score/(M.game==='pang'?40:25)));
   save.points+=pts;addExp(Math.round(pts/2));save.happy=clamp(save.happy+8,0,100);persist();
   $('mOvT').textContent=M.game==='omok'?(win?'오목 승리! 🏆':'시바 대장 승리 😵'):M.game==='pang'?'멍팡 끝! 🐾':win?'다 맞췄어요! 🎉':'시간 끝! ⏰';
   const kv=(a,b)=>'<div class="kv"><span>'+a+'</span><span>'+b+'</span></div>';
@@ -1694,7 +1709,7 @@ function mEnd(win){
 }
 $('mBack').addEventListener('click',()=>{if(M&&!M.over&&!window.confirm('그만할까요? 지금 점수는 포인트로 받지 않아요'))return;if(M)M.over=true;bgmStop();goHome()});
 $('mHome').addEventListener('click',()=>{goHome()});
-$('mShare').addEventListener('click',shareRecord);
+$('mShareL').addEventListener('click',()=>shareRecord(false));$('mShareC').addEventListener('click',()=>shareRecord(true));
 $('mAgain').addEventListener('click',()=>openMini(M.game));
 function mCell(e){const r=$('mBoard').getBoundingClientRect();return{r:Math.floor((e.clientY-r.top)/M.cs)+M.off,c:Math.floor((e.clientX-r.left)/M.cs)+M.off,x:e.clientX,y:e.clientY}}
 
