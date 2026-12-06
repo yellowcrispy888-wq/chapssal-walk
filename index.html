@@ -183,7 +183,7 @@ canvas{display:block}
   <div id="mInfo"></div>
   <div id="mBoardWrap"><div id="mBoard"></div><svg id="mPath"></svg></div>
   <div id="mTools"></div>
-  <div id="mOver"><div class="card"><h3 id="mOvT"></h3><div id="mOvRows"></div><div id="mShare" style="margin-top:12px"><button class="big" id="mShareL" style="background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none;font-size:19px">💬 카톡으로 자랑하기 (링크)</button><button class="sbtn" id="mShareC" style="margin-top:10px;width:100%">🖼 기록 카드 이미지로 보내기</button></div><div class="pair" style="margin-top:14px"><button class="big alt" id="mHome">집으로</button><button class="big" id="mAgain">한 번 더! <small id="mFee" style="font-size:13px;opacity:.85"></small></button></div></div></div>
+  <div id="mOver"><div class="card"><h3 id="mOvT"></h3><div id="mOvRows"></div><div id="mShare" style="margin-top:12px"><button class="big" id="mShareL" style="background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none;font-size:19px">💬 카톡으로 자랑하기 (링크)</button><button class="sbtn" id="mShareC" style="margin-top:10px;width:100%">🖼 기록 카드 + 설치 방법 이미지로 보내기</button></div><div class="pair" style="margin-top:14px"><button class="big alt" id="mHome">집으로</button><button class="big" id="mAgain">한 번 더! <small id="mFee" style="font-size:13px;opacity:.85"></small></button></div></div></div>
 </section>
 <section class="screen" id="result">
   <h2 id="resTitle">산책 끝! 🏠</h2>
@@ -1611,14 +1611,15 @@ function shareText(rec){
   let head;
   if(rec.game==='omok')head=rec.moves?'🐾 '+N('@P')+'가 멍멍 오목에서 시바 대장을 '+rec.moves+'수 만에 이겼어요! 🏆':'🐾 멍멍 오목 전적 '+rec.plays+'판 '+rec.wins+'승! 🏆';
   else head=rec.past?'🐾 '+GNAME[rec.game]+' 내 최고 기록 '+rec.score+'점! 🏆':'🐾 '+GNAME[rec.game]+' '+rec.score+'점 달성! (최고 '+rec.best+'점)';
-  return head+'\n지금 기록에 도전하세요! 💪\n\n👉 게임 설치: '+GAME_URL+'\n(링크 열고 「홈 화면에 추가」하면 앱처럼 설치돼요)';
+  return head+'\n지금 기록에 도전하세요! 💪\n\n👉 게임 바로가기: '+GAME_URL+'\n📲 앱 설치 방법 (갤럭시·아이폰): '+GAME_URL+'install.html';
 }
 async function shareRecord(card,rec){
   rec=rec||curRec();const text=shareText(rec);
   try{
     if(card){const cv=await recordCard(rec);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'chapssal-record.png',{type:'image/png'});
       try{await navigator.clipboard.writeText(text)}catch(e){}
-      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});toast('📋 설치 링크도 복사해 뒀어요. 카톡에 붙여넣어 주세요');return}}
+      let files=[file];try{const gb=await (await fetch('install-guide.jpg')).blob();const gf=new File([gb],'chapssal-install-guide.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[file,gf]}))files=[file,gf]}catch(e){}
+      if(navigator.canShare&&navigator.canShare({files:files})){await navigator.share({files:files});toast('📋 게임 링크·설치 방법 링크도 복사해 뒀어요. 카톡에 붙여넣어 주세요');return}}
     else if(navigator.share){await navigator.share({text:text});return}
   }catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text);toast('📋 자랑 문구와 설치 링크를 복사했어요! 카톡에 붙여넣어 보내세요')}catch(e){toast(text)}
@@ -1629,7 +1630,7 @@ function bragRow(){const mi=save.mini||{},b=[];
   if(mi.omokWin)b.push('<button data-brag="omok">⚫ 오목 '+mi.omokWin+'승</button>');
   return b.length?'<div class="bragRow"><span>💬 기록 자랑:</span>'+b.join('')+'</div>':''}
 function openBrag(game){const rec=pastRec(game);
-  openSheet('💬 기록 자랑하기','<div class="hint" style="text-align:left;margin:0 0 10px">'+esc(shareText(rec).split('\n')[0])+'</div><button class="big" id="bragL" style="background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none;font-size:19px">💬 카톡으로 자랑하기 (링크)</button><button class="sbtn" id="bragC" style="margin-top:10px;width:100%">🖼 기록 카드 이미지로 보내기</button>');
+  openSheet('💬 기록 자랑하기','<div class="hint" style="text-align:left;margin:0 0 10px">'+esc(shareText(rec).split('\n')[0])+'</div><button class="big" id="bragL" style="background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none;font-size:19px">💬 카톡으로 자랑하기 (링크)</button><button class="sbtn" id="bragC" style="margin-top:10px;width:100%">🖼 기록 카드 + 설치 방법 이미지로 보내기</button>');
   $('bragL').addEventListener('click',()=>shareRecord(false,rec));$('bragC').addEventListener('click',()=>shareRecord(true,rec))}
 /* ================= 팡! 효과음 ================= */
 function popSfx(combo,big){if(!ac)return;try{const t=ac.currentTime,len=big?.32:.12,buf=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate),d=buf.getChannelData(0);
