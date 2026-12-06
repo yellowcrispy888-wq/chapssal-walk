@@ -840,7 +840,7 @@ function drawShop(sh){
 function newWalk(mi){
   const p=perks(),map=MAPS[mi];
   G={map:mi,x:WT.W*(map.L+map.R)/2-9,tx:0,cx:0,t:0,dist:0,pts:0,coins:0,bones:0,meets:0,tugs:0,dodged:0,hits:0,p:p,
-    maxH:3+(save.health>=80?1:0)+(p.bang?1:0)+(save.lv>=10?1:0)+(save.mom.mood>=90?1:0),hearts:0,inv:1.2,gauge:0,friend:0,mode:'run',tugT:0,tugN:0,
+    maxH:5+(save.health>=80?1:0)+(p.bang?1:0)+(save.lv>=10?1:0)+(save.mom.mood>=90?1:0),hearts:0,inv:1.2,gauge:0,friend:0,mode:'run',tugT:0,tugN:0,
     ents:[],pops:[],fx:[],spawn:1.6,coinT:.6,ppoT:p.nose?rnd(9,13):rnd(16,22),snackT:rnd(12,16),off:0,over:0,paused:false,night:(()=>{const h=new Date().getHours();return h>=19||h<6})(),
     cds:{},buff:{},boss:null,bossWin:false,banner:0,bannerTxt:''};
   G.hearts=G.maxH;G.tx=G.x;G.cx=G.x+18;G.y=WT.H-14;G.ty=G.y;G.shops=[];G.shopT=rnd(1.5,3);
@@ -896,13 +896,13 @@ function updateWalk(dt){
     return;
   }
   const L=L_(),R=R_(),bossOn=!!s.boss;
-  const spd=bossOn?26:44+Math.min(40,s.dist*.12)+s.map*3;
+  const spd=bossOn?24:40+Math.min(22,s.dist*.07)+s.map*2;
   if(!bossOn){s.dist+=spd*dt/12;if(s.dist>=map.len)startBoss()}
   s.off+=spd*dt;
   s.tx=clamp(s.tx,L+8,R-26);s.x+=(s.tx-s.x)*Math.min(1,dt*14);s.ty=clamp(s.ty,minY(),WT.H-12);s.y+=(s.ty-s.y)*Math.min(1,dt*12);s.cx+=((s.x+18)-s.cx)*Math.min(1,dt*9);
   if(s.inv>0)s.inv-=dt;
   if(!bossOn||s.boss.hp>0){
-    s.spawn-=dt;if(s.spawn<=0){if(!bossOn||Math.random()<.35)spawnFoe();s.spawn=Math.max(.5,1.3-s.dist*.0018-s.map*.08)*rnd(.7,1.3)*(bossOn?1.6:1)}
+    s.spawn-=dt;if(s.spawn<=0){if(!bossOn||Math.random()<.35)spawnFoe();s.spawn=Math.max(.8,1.7-s.dist*.0012-s.map*.06)*rnd(.8,1.3)*(bossOn?1.8:1)}
     s.coinT-=dt;if(s.coinT<=0){s.coinT=bossOn?rnd(.6,1):rnd(1.3,2.2);const x=rnd(L+8,R-8);
       if(bossOn||Math.random()<.14)s.ents.push({type:'bone',x:x,y:-10,r:rnd(0,6)});else for(let i=0;i<3;i++)s.ents.push({type:'coin',x:x,y:-10-i*12})}
     s.snackT-=dt;if(s.snackT<=0){s.snackT=rnd(15,21);s.ents.push({type:'snack',x:rnd(L+10,R-10),y:-10})}
@@ -930,7 +930,7 @@ function updateWalk(dt){
       else{e.x+=e.vx*dt*fs;e.y+=spd*.7*dt*fs}
       const ey=e.y-10,dc=Math.hypot(e.x-s.cx,ey-cyc),dg=Math.hypot(e.x-s.x,(ey-gyc)*.6);
       if(dc<40)near++;
-      const hr=e.k==='golden'?12:10;
+      const hr=e.k==='golden'?10:8.5;
       if(s.inv<=0&&s.friend<=0&&(dc<hr||dg<hr-1)){e.hit=true;e.vx=e.x<s.x?-120:120;hurt('왈왈!!')}
       if(!e.hit&&e.y>WT.H+20){e.dead=1;s.dodged++;ev('dodge')}
     }else if(e.type==='bye'){e.y-=110*dt}
@@ -949,7 +949,7 @@ function updateWalk(dt){
     }
   }
   s.ents=s.ents.filter(e=>!e.dead&&e.y<WT.H+30&&e.y>-70&&e.x>-40&&e.x<WT.W+40);
-  if(s.friend>0)s.gauge=0;else if(s.buff.freeze>0){}else if(near>0)s.gauge+=30*mult*Math.min(2,near)*dt;else s.gauge-=10*dt;
+  if(s.friend>0)s.gauge=0;else if(s.buff.freeze>0){}else if(near>0)s.gauge+=20*mult*Math.min(2,near)*dt;else s.gauge-=10*dt;
   s.gauge=clamp(s.gauge,0,100);
   if(s.gauge>=100&&s.mode==='run'){s.mode='tug';s.tugT=3;s.tugN=0;$('tug').classList.add('on');beep(300,.2,'sawtooth');vib(80)}
 }
@@ -977,7 +977,7 @@ function updateBoss(dt,py){
   if(b.bark>0)b.bark-=dt;
   $('bossHpI').style.width=(b.hp/b.max*100)+'%';
 }
-function hurt(msg){const s=G;s.hearts--;s.hits++;s.inv=1.6;s.gauge=0;pop(msg,s.cx,PY()-38);beep(180,.25,'sawtooth',.06);vib(120);
+function hurt(msg){const s=G;s.hearts--;s.hits++;s.inv=2.2;s.gauge=0;pop(msg,s.cx,PY()-38);beep(180,.25,'sawtooth',.06);vib(120);
   if(s.hearts<=0){bgmStop();s.over=1.4;pop('집에 가자…',WT.W/2,WT.H/2,'#4a3b4f',12)}}
 function drawBG(){
   const im=IMG[MAPS[G.map].img],W=WT.W,H=WT.H;
@@ -1036,7 +1036,7 @@ function drawMe(s,py,o){
 }
 let hudC='';
 function hudUpdate(){
-  const s=G,hs='♥'.repeat(Math.max(0,s.hearts))+'♡'.repeat(Math.max(0,s.maxH-s.hearts)),gv=Math.round(s.gauge),map=MAPS[s.map];
+  const s=G,hs=s.maxH>6?'♥ '+Math.max(0,s.hearts)+'/'+s.maxH:'♥'.repeat(Math.max(0,s.hearts))+'♡'.repeat(Math.max(0,s.maxH-s.hearts)),gv=Math.round(s.gauge),map=MAPS[s.map];
   const k=hs+'|'+s.pts+'|'+Math.floor(s.dist)+'|'+gv+'|'+(s.friend>0)+'|'+(s.buff.freeze>0);
   if(k!==hudC){hudC=k;$('hearts').textContent=hs;$('hudPts').textContent=s.pts;$('progFill').style.width=Math.min(100,s.dist/map.len*100)+'%';
     $('gFill').style.width=gv+'%';$('gFill').style.background=s.buff.freeze>0?'#9ec5ff':gv<40?'#8fd6b4':gv<70?'#ffd34d':'#ff6b4a';$('gPct').textContent=gv+'%';
@@ -1245,7 +1245,7 @@ function openMaps(){
   $('shBody').querySelectorAll('.map').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.m;if(!mapOpen(i)){toast('🔒 아직 잠겨 있어요');return}if(save.skipTut)startWalk(i);else openTut(i)}));
 }
 function openTut(i){
-  const m=MAPS[i],sk=TRICKS.filter(k=>(save.mastery[k.id]||0)>=1),nh=3+(save.health>=80?1:0)+(mastered('bang')?1:0)+(save.lv>=10?1:0)+(save.mom.mood>=90?1:0);
+  const m=MAPS[i],sk=TRICKS.filter(k=>(save.mastery[k.id]||0)>=1),nh=5+(save.health>=80?1:0)+(mastered('bang')?1:0)+(save.lv>=10?1:0)+(save.mom.mood>=90?1:0);
   const foes=[...new Set(m.foes)].map(k=>NAMES[k]).join(' · ');
   const row=(ic,t,d)=>'<div class="tut"><span class="ti">'+ic+'</span><div><b>'+t+'</b><small>'+d+'</small></div></div>';
   let h='<div class="tutMap" style="background-image:url('+m.img+'.jpg)"><b>'+m.ic+' '+m.name+'</b><span>보스 👑 '+m.bossName+' · '+m.len+'m · 하트 '+'♥'.repeat(nh)+'</span></div>';
