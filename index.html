@@ -173,6 +173,8 @@ canvas{display:block}
 .mt.ost{transition:none}.mt.ost .mi{box-shadow:0 2px 0 rgba(90,60,30,.4)}.mt.ost.last .mi{box-shadow:0 0 0 3px #ff6f91,0 2px 0 rgba(90,60,30,.4)}
 .playG{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .playB{background:#fff;border-radius:16px;padding:10px 8px;box-shadow:0 3px 0 var(--line);border:2px solid #ffd3e0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:16px}
+.playB .fee{margin-top:3px;font-size:13px;background:#fff3c4;color:#9a6a00;border-radius:10px;padding:1px 8px}
+.bragRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px}.bragRow button{background:#fee500;color:#3c1e1e;border-radius:12px;padding:6px 10px;font-size:13px;box-shadow:0 2px 0 #d4bd00}
 .playB .pi{font-size:28px}.playB small{font-size:11.5px;opacity:.75;line-height:1.35}
 </style>
 <section class="screen" id="mini">
@@ -181,7 +183,7 @@ canvas{display:block}
   <div id="mInfo"></div>
   <div id="mBoardWrap"><div id="mBoard"></div><svg id="mPath"></svg></div>
   <div id="mTools"></div>
-  <div id="mOver"><div class="card"><h3 id="mOvT"></h3><div id="mOvRows"></div><div id="mShare" style="margin-top:12px"><button class="big" id="mShareL" style="background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none;font-size:19px">💬 카톡으로 자랑하기 (링크)</button><button class="sbtn" id="mShareC" style="margin-top:10px;width:100%">🖼 기록 카드 이미지로 보내기</button></div><div class="pair" style="margin-top:14px"><button class="big alt" id="mHome">집으로</button><button class="big" id="mAgain">한 번 더!</button></div></div></div>
+  <div id="mOver"><div class="card"><h3 id="mOvT"></h3><div id="mOvRows"></div><div id="mShare" style="margin-top:12px"><button class="big" id="mShareL" style="background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none;font-size:19px">💬 카톡으로 자랑하기 (링크)</button><button class="sbtn" id="mShareC" style="margin-top:10px;width:100%">🖼 기록 카드 이미지로 보내기</button></div><div class="pair" style="margin-top:14px"><button class="big alt" id="mHome">집으로</button><button class="big" id="mAgain">한 번 더! <small id="mFee" style="font-size:13px;opacity:.85"></small></button></div></div></div>
 </section>
 <section class="screen" id="result">
   <h2 id="resTitle">산책 끝! 🏠</h2>
@@ -216,6 +218,16 @@ canvas{display:block}
 #saveQBtn{position:absolute;top:9px;left:74px;background:rgba(255,255,255,.92);border-radius:14px;padding:5px 8px 4px;font-size:18px;line-height:1;display:flex;flex-direction:column;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 #saveQBtn span{font-size:10px;color:var(--ink);margin-top:2px}
 #titleBtn span{font-size:10px;color:var(--ink);margin-top:2px}
+#askOv{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(60,30,50,.45);padding:24px}
+#askOv.on{display:flex;animation:askIn .18s ease-out}
+@keyframes askIn{from{opacity:0}}
+.askBox{width:100%;max-width:330px;background:var(--card);border-radius:26px;padding:22px 18px 16px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.08),0 0 0 4px #fff inset;animation:pop .22s ease-out}
+.askIc{font-size:44px;line-height:1;margin-bottom:6px}
+.askBox b{display:block;font-size:21px;color:var(--pinkd);margin-bottom:6px}
+.askBox p{margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--ink);white-space:pre-line}
+.askBtns{display:flex;gap:10px}.askBtns button{flex:1;padding:13px 0;border-radius:16px;font-size:17px}
+#askNo{background:#f1edf3;color:#6b5a70;box-shadow:0 4px 0 #d8cfdc}
+#askYes{background:linear-gradient(#ffa6bd,#ff7f9f);color:#fff;box-shadow:0 4px 0 var(--pinkd)}
 #statBtn span{font-size:10px;color:var(--ink);margin-top:2px}
 .sbox{background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 0 var(--line)}
 .sbox h4{margin:0 0 6px;font-size:17px;color:var(--pinkd);font-weight:normal}
@@ -379,6 +391,7 @@ canvas{display:block}
 #toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-10px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:16px;font-size:15px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;width:max-content;max-width:90vw;text-align:center;z-index:10;line-height:1.4}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+<div id="askOv"><div class="askBox"><div class="askIc" id="askIc"></div><b id="askT"></b><p id="askM"></p><div class="askBtns"><button id="askNo">취소</button><button id="askYes">확인</button></div></div></div>
 <div class="sheet" id="sheet"><div class="sheetIn"><div class="shHead"><b id="shTitle"></b><button id="shClose" aria-label="닫기">✕</button></div><div id="shBody"></div></div></div>
 <div id="gacha"><div id="gBox">🎁</div><div id="gRes"><span id="gRar"></span><canvas id="gCv"></canvas><b id="gName"></b><button class="sbtn pk" id="gOk">좋아요!</button></div></div>
 <div id="lvup"><div class="rays"></div><div class="lt" id="lvupT">LEVEL UP!</div><div class="ln"><span id="lvupL">Lv.</span><b id="lvupN">2</b></div></div>
@@ -405,7 +418,8 @@ function fixNode(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TE
 document.title=N('@P 산책 대작전');
 fixNode(document.body);
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const v=N(m.target.data);if(v!==m.target.data)m.target.data=v}else m.addedNodes.forEach(x=>{if(x.nodeType===3){const v=N(x.data);if(v!==x.data)x.data=v}else if(x.nodeType===1)fixNode(x)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
-const _confirm=m=>window.confirm(N(m));
+function ask(o){return new Promise(res=>{const ov=$('askOv');$('askIc').textContent=o.ic||'🐶';$('askT').textContent=N(o.t||'');$('askM').textContent=N(o.m||'');$('askYes').textContent=o.yes||'확인';$('askNo').textContent=o.no||'취소';$('askNo').style.display=o.noHide?'none':'';
+  const done=v=>{ov.classList.remove('on');$('askYes').onclick=$('askNo').onclick=null;res(v)};$('askYes').onclick=()=>done(true);$('askNo').onclick=()=>done(false);ov.classList.add('on')})}
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -623,9 +637,9 @@ const HD={
   heartglass:{post(hy){const y=hy+.6;heartP(-2.9,y,1.9,'rgba(255,72,128,.88)','#a3123f');heartP(2.9,y,1.9,'rgba(255,72,128,.88)','#a3123f');ln(-1.1,y-.8,1.1,y-.8,'#a3123f',.5);E(-3.6,y-.6,.4,.3,'#fff');E(2.2,y-.6,.4,.3,'#fff')}},
   wizard:{post(hy,hr,hv){const y=hy-hv+1.4;E(0,y,hr+2,1.6,'#5b3fa0','#3a2570',.5);shape(()=>{g.moveTo(-4.2,y);g.quadraticCurveTo(-1,y-5,2.4,y-9);g.quadraticCurveTo(1.6,y-4,4.2,y);g.closePath()},LG(0,y-9,0,y,'#9b7be6','#5b3fa0'),'#3a2570',.5);RR(-4,y-1.4,8,1.3,.5,'#ffcc33');star(-.4,y-4.6,1,'#fff3a0');star(1.6,y-7,.6,'#fff3a0')}}
 };
-const HEADS=[{id:'ribbon',name:'분홍 리본',price:80},{id:'flower',name:'꽃 핀',price:80},{id:'glasses',name:'선글라스',price:180},{id:'strawberry',name:'딸기 모자',price:200},{id:'bunny',name:'토끼 머리띠',price:200},{id:'santahat',name:'산타 모자',price:220},{id:'dino',name:'공룡 후드',price:350},{id:'crown',name:'왕관',price:500},
+const HEADS=[{id:'ribbon',name:'분홍 리본',price:120},{id:'flower',name:'꽃 핀',price:120},{id:'glasses',name:'선글라스',price:270},{id:'strawberry',name:'딸기 모자',price:300},{id:'bunny',name:'토끼 머리띠',price:300},{id:'santahat',name:'산타 모자',price:330},{id:'dino',name:'공룡 후드',price:520},{id:'crown',name:'왕관',price:750},
   {id:'angel',name:'천사 링',gacha:1},{id:'cat',name:'고양이 귀',gacha:1},{id:'heartglass',name:'하트 안경',gacha:1},{id:'wizard',name:'마법사 모자',gacha:1}];
-const BODIES=[{id:'scarf',name:'체크 목도리',price:120},{id:'sweater',name:'빨간 스웨터',price:150},{id:'rain',name:'노란 우비',price:150},{id:'pajama',name:'별 잠옷',price:200},{id:'overall',name:'청멜빵',price:220},{id:'bee',name:'꿀벌 옷',price:250},{id:'sailor',name:'세일러복',price:260},{id:'santa',name:'산타 옷',price:280},{id:'hoodie',name:'보라 후드티',price:200},{id:'track',name:'츄리닝',price:200},{id:'padding',name:'롱패딩',price:300},
+const BODIES=[{id:'scarf',name:'체크 목도리',price:180},{id:'sweater',name:'빨간 스웨터',price:220},{id:'rain',name:'노란 우비',price:220},{id:'pajama',name:'별 잠옷',price:300},{id:'overall',name:'청멜빵',price:330},{id:'bee',name:'꿀벌 옷',price:380},{id:'sailor',name:'세일러복',price:390},{id:'santa',name:'산타 옷',price:420},{id:'hoodie',name:'보라 후드티',price:300},{id:'track',name:'츄리닝',price:300},{id:'padding',name:'롱패딩',price:450},
   {id:'hanbok',name:'꼬까 한복',gacha:1},{id:'cape',name:'마법 망토',gacha:1},{id:'tutu',name:'발레 튜튜',gacha:1}];
 const ALLITEMS=HEADS.map(i=>Object.assign({slot:'head'},i)).concat(BODIES.map(i=>Object.assign({slot:'body'},i)));
 
@@ -762,7 +776,7 @@ function openSlots(fromTitle){
   document.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.load;if(id===ACTIVE){closeSheet();if(fromTitle)goHome();return}if(!fromTitle)persist();reloadInto(id)}));
   document.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.del,x=SLOTS.find(q=>q.id===id);if(!x)return;
     if(id===ACTIVE&&!fromTitle){toast('지금 진행 중인 기록은 지울 수 없어요');return}
-    if(!window.confirm((HEROS[x.hero]||HEROS.chap).t+' Lv.'+x.lv+' ('+fmtT(x.ts)+') 기록을 지울까요?'))return;deleteSlot(id);if(id===ACTIVE){ACTIVE='';localStorage.removeItem(ACT_KEY)}openSlots(fromTitle);titleBtns()}));
+    ask({ic:'🗑',t:'기록 지우기',m:(HEROS[x.hero]||HEROS.chap).t+' Lv.'+x.lv+' ('+fmtT(x.ts)+')\n이 기록을 지울까요? 지우면 되돌릴 수 없어요.',yes:'지우기'}).then(ok=>{if(!ok)return;deleteSlot(id);if(id===ACTIVE){ACTIVE='';localStorage.removeItem(ACT_KEY)}openSlots(fromTitle);titleBtns()})}));
   $('slotNew').addEventListener('click',()=>openHeroPick(fromTitle));
 }
 function openHeroPick(fromTitle){
@@ -789,14 +803,14 @@ const TRICKS=[
   {id:'bang',name:'빵야',cmd:'빵야!',pose:'bang',arm:'gun',diff:4,perk:'산책 하트 +1',ic:'💥',sk:'강아지 모두 기절 · 보스 큰 데미지',cd:28,gx:-19}
 ];
 const MOMFOOD=[
-  {id:'chicken',ic:'🍗',name:'치킨',price:180,mood:40,love:12},
-  {id:'pizza',ic:'🍕',name:'피자',price:160,mood:35,love:10},
-  {id:'dzk',ic:'🍪',name:'두쫀쿠',price:120,mood:30,love:10},
-  {id:'hjs',ic:'🍓',name:'한정선 딸기찹쌀떡',price:150,mood:38,love:15,limit:2},
-  {id:'tteok',ic:'🌶️',name:'떡볶이',price:90,mood:22,love:6},
-  {id:'cake',ic:'🍰',name:'케이크',price:200,mood:45,love:14},
-  {id:'boba',ic:'🧋',name:'버블티',price:60,mood:15,love:4},
-  {id:'ice',ic:'🍦',name:'아이스크림',price:50,mood:12,love:3}
+  {id:'chicken',ic:'🍗',name:'치킨',price:270,mood:40,love:12},
+  {id:'pizza',ic:'🍕',name:'피자',price:240,mood:35,love:10},
+  {id:'dzk',ic:'🍪',name:'두쫀쿠',price:180,mood:30,love:10},
+  {id:'hjs',ic:'🍓',name:'한정선 딸기찹쌀떡',price:220,mood:38,love:15,limit:2},
+  {id:'tteok',ic:'🌶️',name:'떡볶이',price:140,mood:22,love:6},
+  {id:'cake',ic:'🍰',name:'케이크',price:300,mood:45,love:14},
+  {id:'boba',ic:'🧋',name:'버블티',price:90,mood:15,love:4},
+  {id:'ice',ic:'🍦',name:'아이스크림',price:80,mood:12,love:3}
 ];
 const LOVE_T=['처음 만난 사이','인사하는 이웃','산책 친구','든든한 이웃','베스트 팀','환상의 팀'];const LOVE_MAX=LOVE_T.length;
 const loveNeed=lv=>30+lv*20;
@@ -1310,10 +1324,10 @@ document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click
 $('walkTab').addEventListener('click',openMaps);
 const STATS=[['hunger','🍚 배고픔'],['happy','💗 행복'],['clean','🫧 청결'],['health','💊 건강']];
 const CARE=[
-  {id:'snack',ic:'🦴',name:'간식',price:30,desc:'배고픔 +35 · 행복 +10',use(){save.hunger=clamp(save.hunger+35,0,100);save.happy=clamp(save.happy+10,0,100);HS.happyT=1.5;hfx('heart',HS.dog.x,66);return'@P: 냠냠냠! 맛있어요 🐶'}},
-  {id:'groom',ic:'✂️',name:'미용실',price:80,desc:'청결 100 · 행복 +5',use(){save.clean=100;save.happy=clamp(save.happy+5,0,100);for(let i=0;i<5;i++)hfx('star',HS.dog.x+rnd(-8,8),72);return'뽀송뽀송 새하얘졌어요 ✨'}},
-  {id:'vet',ic:'🏥',name:'병원',price:100,desc:'건강 100 (산책 하트 +1)',use(){save.health=100;hfx('plus',HS.dog.x,64);return'건강검진 완료! 튼튼해요 💪'}},
-  {id:'play',ic:'🐶',name:'@F랑 놀기',price:60,desc:'행복 +30 · @F가 놀러와요',use(){save.happy=clamp(save.happy+30,0,100);HS.visit=0;HS.dog.tx=84;return'@F가 놀러왔어요! 💕'}}
+  {id:'snack',ic:'🦴',name:'간식',price:40,desc:'배고픔 +35 · 행복 +10',use(){save.hunger=clamp(save.hunger+35,0,100);save.happy=clamp(save.happy+10,0,100);HS.happyT=1.5;hfx('heart',HS.dog.x,66);return'@P: 냠냠냠! 맛있어요 🐶'}},
+  {id:'groom',ic:'✂️',name:'미용실',price:120,desc:'청결 100 · 행복 +5',use(){save.clean=100;save.happy=clamp(save.happy+5,0,100);for(let i=0;i<5;i++)hfx('star',HS.dog.x+rnd(-8,8),72);return'뽀송뽀송 새하얘졌어요 ✨'}},
+  {id:'vet',ic:'🏥',name:'병원',price:150,desc:'건강 100 (산책 하트 +1)',use(){save.health=100;hfx('plus',HS.dog.x,64);return'건강검진 완료! 튼튼해요 💪'}},
+  {id:'play',ic:'🐶',name:'@F랑 놀기',price:90,desc:'행복 +30 · @F가 놀러와요',use(){save.happy=clamp(save.happy+30,0,100);HS.visit=0;HS.dog.tx=84;return'@F가 놀러왔어요! 💕'}}
 ];
 function preview(o,pose,b,W,H,cw,ch,k){const cv=document.createElement('canvas'),T=makeTarget(cv,W||32,H||30);sizeTarget(T,cw||64,ch||60,true);use(T);
   dog((W||32)/2,(H||30)-2,b||B.chap,.3,Object.assign({pose:pose||'sit',k:k||1},o));return cv}
@@ -1324,7 +1338,7 @@ function renderTab(){
     h+='<div class="card"><div class="sec" style="margin-top:0">📜 오늘의 퀘스트 <small>다 받으면 🎁 상자</small></div>';
     dq.forEach((q,i)=>{const d=QPOOL.find(z=>z.id===q.id);h+='<div class="quest"><div class="qt">'+d.t.replace('{n}',q.n)+'<small>보상 💰'+d.rw+' · EXP '+d.rw+'</small><div class="bar2"><i style="width:'+(q.p/q.n*100)+'%"></i></div></div><button data-q="'+i+'" '+(q.done&&!q.cl?'':'disabled')+'>'+(q.cl?'완료':q.done?'받기':q.p+'/'+q.n)+'</button></div>'});
     h+='</div>';
-    h+='<div class="card"><div class="sec" style="margin-top:0">🎮 놀이터 <small>점수에 따라 ⭐ 포인트</small></div><div class="playG"><button class="playB press" data-play="pang"><span class="pi">🐾</span><b>멍팡</b><small>애니팡처럼 강아지 3마리 맞추기<br>최고 '+((save.mini||{}).pangBest||0)+'점</small></button><button class="playB press" data-play="sich"><span class="pi">🀄</span><b>멍멍 사천성</b><small>같은 그림 짝 이어서 없애기<br>최고 '+((save.mini||{}).sichBest||0)+'점</small></button><button class="playB press" data-play="omok" style="grid-column:1/3"><span class="pi">⚫</span><b>멍멍 오목</b><small>시바 대장이랑 오목 한 판 · '+((save.mini||{}).omokWin||0)+'승</small></button></div></div>';
+    h+='<div class="card"><div class="sec" style="margin-top:0">🎮 놀이터 <small>점수에 따라 ⭐ 포인트</small></div><div class="playG"><button class="playB press" data-play="pang"><span class="pi">🐾</span><b>멍팡</b><small>강아지 3마리 맞추기 · 최고 '+((save.mini||{}).pangBest||0)+'점</small><span class="fee">💰'+MFEE.pang+'</span></button><button class="playB press" data-play="sich"><span class="pi">🀄</span><b>멍멍 사천성</b><small>같은 그림 짝 이어 없애기 · 최고 '+((save.mini||{}).sichBest||0)+'점</small><span class="fee">💰'+MFEE.sich+'</span></button><button class="playB press" data-play="omok" style="grid-column:1/3"><span class="pi">⚫</span><b>멍멍 오목</b><small>시바 대장이랑 오목 한 판 · '+((save.mini||{}).omokWin||0)+'승 '+((save.mini||{}).omokPlay||0)+'판</small><span class="fee">💰'+MFEE.omok+'</span></button></div>'+bragRow()+'</div>';
     h+='<div class="card"><div class="wallet"><span>⭐ 포인트 <b>'+save.points+'</b></span><span>→</span><span>💰 용돈 <b>'+save.coins+'</b></span></div>';
     h+='<button class="exch press" id="exch">포인트 용돈으로 바꾸기 💰</button><div class="hint">1포인트 = 1원 · 가끔 @D가 1.5배로 쳐줘요</div></div>';
     h+='<div class="card">'+STATS.map(s=>{const v=Math.round(save[s[0]]);return'<div class="stat"><span>'+s[1]+'</span><div class="bar2"><i class="'+(v<30?'low':'')+'" style="width:'+v+'%"></i></div><em>'+v+'</em></div>'}).join('')+'</div>';
@@ -1345,9 +1359,9 @@ function renderTab(){
       b.disabled=save.coins<f.price||left<=0;b.addEventListener('click',()=>feedMom(f));$('foodG').appendChild(b)});
   }else if(tab==='closet'){
     const n=(save.head?1:0)+(save.body?1:0);
-    el.innerHTML='<div class="card"><div class="boxCard"><span class="bx">🎁</span><div class="bt"><b>뽑기 상자</b> · 보유 '+save.boxes+'개<br>옷 · 용돈 · 경험치! <b style="color:#d99a00">전설</b> 옷은 상자에서만</div></div><div class="boxBtns"><button class="sbtn pk" id="openBox" '+(save.boxes>0?'':'disabled')+'>상자 열기</button><button class="sbtn" id="buyBox" '+(save.coins>=120?'':'disabled')+'>사서 열기 💰120</button></div></div><div class="sec">머리 장식 <small>입으면 산책 포인트 +5%씩 (지금 +'+n*5+'%)</small></div><div class="grid3" id="hG"></div><div class="sec">옷</div><div class="grid3" id="bG"></div>';
+    el.innerHTML='<div class="card"><div class="boxCard"><span class="bx">🎁</span><div class="bt"><b>뽑기 상자</b> · 보유 '+save.boxes+'개<br>옷 · 용돈 · 경험치! <b style="color:#d99a00">전설</b> 옷은 상자에서만</div></div><div class="boxBtns"><button class="sbtn pk" id="openBox" '+(save.boxes>0?'':'disabled')+'>상자 열기</button><button class="sbtn" id="buyBox" '+(save.coins>=180?'':'disabled')+'>사서 열기 💰180</button></div></div><div class="sec">머리 장식 <small>입으면 산책 포인트 +5%씩 (지금 +'+n*5+'%)</small></div><div class="grid3" id="hG"></div><div class="sec">옷</div><div class="grid3" id="bG"></div>';
     $('openBox').addEventListener('click',()=>{if(save.boxes>0){save.boxes--;openGacha()}});
-    $('buyBox').addEventListener('click',()=>{if(save.coins>=120){save.coins-=120;openGacha()}});
+    $('buyBox').addEventListener('click',()=>{if(save.coins>=180){save.coins-=180;openGacha()}});
     [['head',HEADS,'hG'],['body',BODIES,'bG']].forEach(z=>z[1].forEach(it=>{
       const own=save.owned.indexOf(it.id)>=0,on=save[z[0]]===it.id,b=document.createElement('button');
       b.className='item press'+(on?' on':'')+(own?' own':'')+(it.gacha?' leg':'');b.appendChild(preview(z[0]==='head'?{head:it.id}:{body:it.id}));
@@ -1356,7 +1370,7 @@ function renderTab(){
       b.addEventListener('click',()=>wear(z[0],it,own));$(z[2]).appendChild(b)}));
     closetExtra(el);
   }else if(tab==='train'){
-    h='<div class="sec">개인기 훈련 <small>💰10 · 3번 중 2번 성공하면 ⭐<br>⭐1개부터 산책 스킬로 써요</small></div>';
+    h='<div class="sec">개인기 훈련 <small>💰15 · 3번 중 2번 성공하면 ⭐<br>⭐1개부터 산책 스킬로 써요</small></div>';
     TRICKS.forEach((k,i)=>{const m=save.mastery[k.id]||0,lock=i>0&&!(save.mastery[TRICKS[i-1].id]>0);
       h+='<div class="trick'+(lock?' lock':'')+'"><div class="tx"><span class="nm">'+k.ic+' '+k.name+'</span><span class="stars">'+'★'.repeat(m)+'☆'.repeat(3-m)+'</span><small>'+(lock?'🔒 '+TRICKS[i-1].name+'을(를) 먼저 ⭐1개 이상':'스킬: '+k.sk)+'</small><small class="'+(m>=3?'got':'')+'">'+(lock?'':(m>=3?'✅ ':'마스터 효과: ')+k.perk)+'</small></div>'+(lock?'':'<button data-t="'+k.id+'">'+(m>=3?'연습':'훈련')+'</button>')+'</div>'});
     el.innerHTML=h;el.querySelectorAll('button[data-t]').forEach(b=>b.addEventListener('click',()=>startTrain(b.dataset.t)));
@@ -1497,8 +1511,8 @@ $('gOk').addEventListener('click',()=>{$('gacha').classList.remove('on');renderT
 let TRN=null;
 function startTrain(id){
   const trick=TRICKS.find(k=>k.id===id);initAudio();
-  if(save.coins<10){toast('훈련 간식 살 용돈(💰10)이 부족해요');return}
-  save.coins-=10;persist();renderTop();
+  if(save.coins<15){toast('훈련 간식 살 용돈(💰15)이 부족해요');return}
+  save.coins-=15;persist();renderTop();
   TRN={trick:trick,round:0,hits:0,res:[],state:'aim',t:0,phase:0,m:0,zc:.5,zw:.3,timer:0,wrong:'stand'};
   $('tName').textContent=trick.ic+' '+trick.name+' 훈련';$('trainPanel').classList.add('on');$('tabbar').classList.add('off');
   setupRound();
@@ -1539,7 +1553,7 @@ $('tGo').addEventListener('pointerdown',ev=>{ev.preventDefault();judge(false)});
 $('tQuit').addEventListener('click',()=>{if(!TRN)return;TRN=null;$('trainPanel').classList.remove('on');$('tabbar').classList.remove('off');renderTab()});
 
 /* ================= @W 옷 · 커플 세트 ================= */
-const WITEMS=[{id:'santa',slot:'top',name:'산타복',price:300},{id:'hood',slot:'top',name:'후드티',price:220},{id:'track',slot:'top',name:'츄리닝',price:220},{id:'pad',slot:'top',name:'롱패딩',price:320},{id:'bunny',slot:'head',name:'토끼 머리띠',price:180},{id:'santahat',slot:'head',name:'산타 모자',price:200}];
+const WITEMS=[{id:'santa',slot:'top',name:'산타복',price:450},{id:'hood',slot:'top',name:'후드티',price:330},{id:'track',slot:'top',name:'츄리닝',price:330},{id:'pad',slot:'top',name:'롱패딩',price:480},{id:'bunny',slot:'head',name:'토끼 머리띠',price:270},{id:'santahat',slot:'head',name:'산타 모자',price:300}];
 const COUPLE=[{id:'santa',name:'산타 커플',ic:'🎅',dog:['body','santa'],w:'santa'},{id:'hood',name:'후드티 커플',ic:'💜',dog:['body','hoodie'],w:'hood'},{id:'track',name:'츄리닝 커플',ic:'🏃',dog:['body','track'],w:'track'},{id:'pad',name:'패딩 커플',ic:'🧣',dog:['body','padding'],w:'pad'},{id:'bunny',name:'토끼 커플',ic:'🐰',dog:['head','bunny'],w:'bunny'},{id:'santahat',name:'산타 모자 커플',ic:'🎄',dog:['head','santahat'],w:'santahat'}];
 function wOwn(id){return (save.wOwned||[]).indexOf(id)>=0}
 function wPrev(top,head,dogO){const cv=document.createElement('canvas'),W=dogO?50:30,T=makeTarget(cv,W,44);sizeTarget(T,dogO?96:58,84,true);use(T);
@@ -1577,35 +1591,46 @@ function openSaveName(){
 }
 /* ================= 카톡 자랑하기 ================= */
 const GNAME={pang:'멍팡',sich:'멍멍 사천성',omok:'멍멍 오목'};
-function recordCard(){
+function recordCard(rec){
   const cv=document.createElement('canvas');cv.width=cv.height=720;const c=cv.getContext('2d');
   const gr=c.createLinearGradient(0,0,0,720);gr.addColorStop(0,'#fff1f5');gr.addColorStop(1,'#ffd6e2');c.fillStyle=gr;c.fillRect(0,0,720,720);
   c.fillStyle='#fff';c.beginPath();c.roundRect(40,40,640,640,48);c.fill();
   c.textAlign='center';c.fillStyle='#e0607e';c.font='bold 44px Jua, sans-serif';c.fillText(N('@P 산책 대작전'),360,120);
-  c.fillStyle='#7a4fd0';c.font='bold 52px Jua, sans-serif';c.fillText('🎮 '+GNAME[M.game],360,200);
+  c.fillStyle='#7a4fd0';c.font='bold 52px Jua, sans-serif';c.fillText('🎮 '+GNAME[rec.game],360,200);
   const im=new Image();im.src=mIcon('chap');
   return new Promise(res=>{im.onload=()=>{c.drawImage(im,250,220,220,220);
     c.fillStyle='#3b2633';c.font='bold 86px Jua, sans-serif';
-    if(M.game==='omok'){c.fillText(M.win?'승리! 🏆':'아깝다! 😅',360,520);c.font='34px Jua, sans-serif';c.fillStyle='#6b5a70';c.fillText('시바 대장과 오목 '+(M.win?Math.ceil(M.moves/2)+'수 만에 승리':'대결'),360,578)}
-    else{c.fillText(M.score+'점',360,520);c.font='34px Jua, sans-serif';c.fillStyle='#6b5a70';c.fillText('최고 기록 '+Math.max(M.score,save.mini[M.game+'Best']||0)+'점',360,578)}
+    if(rec.game==='omok'){c.fillText(rec.wins+'승 🏆',360,520);c.font='34px Jua, sans-serif';c.fillStyle='#6b5a70';c.fillText(rec.moves?'시바 대장을 '+rec.moves+'수 만에 이겼어요':'시바 대장 상대 '+rec.plays+'판 '+rec.wins+'승',360,578)}
+    else{c.fillText(rec.score+'점',360,520);c.font='34px Jua, sans-serif';c.fillStyle='#6b5a70';c.fillText(rec.past?'내 최고 기록':'최고 기록 '+rec.best+'점',360,578)}
     c.fillStyle='#ff5c84';c.font='bold 34px Jua, sans-serif';c.fillText('지금 기록에 도전하세요! 💪',360,640);c.fillStyle='#9a879d';c.font='22px Jua, sans-serif';c.fillText('gilded-begonia-f70f54.netlify.app',360,668);res(cv)};im.onerror=()=>res(cv)});
 }
 const GAME_URL='https://gilded-begonia-f70f54.netlify.app/';
-function shareText(){
-  const best=Math.max(M.score,save.mini[M.game+'Best']||0);
-  const head=M.game==='omok'?'🐾 '+N('@P')+'가 멍멍 오목에서 시바 대장을 이겼어요! 🏆':'🐾 '+GNAME[M.game]+' '+M.score+'점 달성! (최고 '+best+'점)';
+function curRec(){const mi=save.mini||{};if(M.game==='omok')return{game:'omok',wins:mi.omokWin||0,plays:mi.omokPlay||0,moves:M.win?Math.ceil(M.moves/2):0};return{game:M.game,score:M.score,best:Math.max(M.score,mi[M.game+'Best']||0)}}
+function pastRec(game){const mi=save.mini||{};if(game==='omok')return{game:'omok',wins:mi.omokWin||0,plays:mi.omokPlay||0,moves:0,past:1};const b=mi[game+'Best']||0;return{game:game,score:b,best:b,past:1}}
+function shareText(rec){
+  let head;
+  if(rec.game==='omok')head=rec.moves?'🐾 '+N('@P')+'가 멍멍 오목에서 시바 대장을 '+rec.moves+'수 만에 이겼어요! 🏆':'🐾 멍멍 오목 전적 '+rec.plays+'판 '+rec.wins+'승! 🏆';
+  else head=rec.past?'🐾 '+GNAME[rec.game]+' 내 최고 기록 '+rec.score+'점! 🏆':'🐾 '+GNAME[rec.game]+' '+rec.score+'점 달성! (최고 '+rec.best+'점)';
   return head+'\n지금 기록에 도전하세요! 💪\n\n👉 게임 설치: '+GAME_URL+'\n(링크 열고 「홈 화면에 추가」하면 앱처럼 설치돼요)';
 }
-async function shareRecord(card){
-  const text=shareText();
+async function shareRecord(card,rec){
+  rec=rec||curRec();const text=shareText(rec);
   try{
-    if(card){const cv=await recordCard();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'chapssal-record.png',{type:'image/png'});
+    if(card){const cv=await recordCard(rec);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'chapssal-record.png',{type:'image/png'});
       try{await navigator.clipboard.writeText(text)}catch(e){}
       if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});toast('📋 설치 링크도 복사해 뒀어요. 카톡에 붙여넣어 주세요');return}}
     else if(navigator.share){await navigator.share({text:text});return}
   }catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text);toast('📋 자랑 문구와 설치 링크를 복사했어요! 카톡에 붙여넣어 보내세요')}catch(e){toast(text)}
 }
+function bragRow(){const mi=save.mini||{},b=[];
+  if(mi.pangBest)b.push('<button data-brag="pang">🐾 멍팡 '+mi.pangBest+'점</button>');
+  if(mi.sichBest)b.push('<button data-brag="sich">🀄 사천성 '+mi.sichBest+'점</button>');
+  if(mi.omokWin)b.push('<button data-brag="omok">⚫ 오목 '+mi.omokWin+'승</button>');
+  return b.length?'<div class="bragRow"><span>💬 기록 자랑:</span>'+b.join('')+'</div>':''}
+function openBrag(game){const rec=pastRec(game);
+  openSheet('💬 기록 자랑하기','<div class="hint" style="text-align:left;margin:0 0 10px">'+esc(shareText(rec).split('\n')[0])+'</div><button class="big" id="bragL" style="background:linear-gradient(#ffe95c,#fee500);color:#3c1e1e;box-shadow:0 5px 0 #d4bd00;text-shadow:none;font-size:19px">💬 카톡으로 자랑하기 (링크)</button><button class="sbtn" id="bragC" style="margin-top:10px;width:100%">🖼 기록 카드 이미지로 보내기</button>');
+  $('bragL').addEventListener('click',()=>shareRecord(false,rec));$('bragC').addEventListener('click',()=>shareRecord(true,rec))}
 /* ================= 팡! 효과음 ================= */
 function popSfx(combo,big){if(!ac)return;try{const t=ac.currentTime,len=big?.32:.12,buf=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate),d=buf.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,big?2:4);
@@ -1688,9 +1713,13 @@ function mSetup(game,cols,rows,pad){
   const sv=$('mPath');sv.setAttribute('width',(cols+pad*2)*cs);sv.setAttribute('height',(rows+pad*2)*cs);sv.innerHTML='';
   $('mOver').classList.remove('on');mInfo('');
 }
+const MFEE={pang:20,sich:30,omok:20};
+async function playMini(game){initAudio();const fee=MFEE[game];
+  if(save.coins<fee){ask({ic:'💸',t:'용돈이 부족해요',m:GNAME[game]+' 게임비는 💰'+fee+'원이에요.\n산책하고 포인트를 용돈으로 바꿔 와요!',yes:'알겠어요',noHide:1});return}
+  save.coins-=fee;persist();renderTop();toast('🎮 게임비 💰'+fee+'원을 냈어요');openMini(game)}
 function openMini(game){initAudio();show('mini');save.mini=save.mini||{};if(game==='pang')pangStart();else if(game==='omok')omokStart();else sichStart();const tm=game!=='omok';$('mBar').style.visibility=tm?'visible':'hidden';$('mTime').parentNode.style.display=tm?'':'none';$('mScore').parentNode.style.display=tm?'':'none';try{if(game!=='omok')bgmPlay('walk',game==='pang'?7:4)}catch(e){}}
 function miniTick(dt){
-  if(!M||M.over)return;if(M.game==='omok')return;M.time-=dt;mHud();
+  if(!M||M.over||M.paused)return;if(M.game==='omok')return;M.time-=dt;mHud();
   if(M.hintT>0){M.hintT-=dt;if(M.hintT<=0)document.querySelectorAll('.mt.hint').forEach(e=>e.classList.remove('hint'))}
   if(M.time<=0&&!M.busy)mEnd(false);
 }
@@ -1705,12 +1734,13 @@ function mEnd(win){
   if(M.game==='omok')$('mOvRows').innerHTML=kv('결과',win?'승리 🎉':'패배')+kv('둔 수',Math.ceil(M.moves/2)+'수')+kv('전적',(save.mini.omokWin||0)+'승 / '+(save.mini.omokPlay||0)+'판')+kv('받은 포인트','⭐ '+pts)+kv('@P 행복','+8');
   else $('mOvRows').innerHTML=kv('점수',M.score+(nb?' 🏆 신기록!':''))+kv('최고 기록',Math.max(best,M.score))+(M.game==='sich'?kv('맞춘 짝',M.pairs+' / '+M.total):kv('최대 콤보',M.maxCombo+'콤보'))+kv('받은 포인트','⭐ '+pts)+kv('@P 행복','+8');
   $('mShare').style.display=(M.game==='omok'&&!win)?'none':'block';
+  $('mFee').textContent='💰'+MFEE[M.game];
   $('mOver').classList.add('on');beepSeq(win||nb?[784,988,1175,1568]:[659,523],.09);
 }
-$('mBack').addEventListener('click',()=>{if(M&&!M.over&&!window.confirm('그만할까요? 지금 점수는 포인트로 받지 않아요'))return;if(M)M.over=true;bgmStop();goHome()});
+$('mBack').addEventListener('click',async()=>{if(M&&!M.over){M.paused=true;const ok=await ask({ic:'🐾',t:'그만할까요?',m:'지금 그만두면 이번 판 점수는\n포인트로 받지 않아요.',yes:'그만하기',no:'계속하기'});M.paused=false;if(!ok)return}if(M)M.over=true;bgmStop();goHome()});
 $('mHome').addEventListener('click',()=>{goHome()});
 $('mShareL').addEventListener('click',()=>shareRecord(false));$('mShareC').addEventListener('click',()=>shareRecord(true));
-$('mAgain').addEventListener('click',()=>openMini(M.game));
+$('mAgain').addEventListener('click',()=>playMini(M.game));
 function mCell(e){const r=$('mBoard').getBoundingClientRect();return{r:Math.floor((e.clientY-r.top)/M.cs)+M.off,c:Math.floor((e.clientX-r.left)/M.cs)+M.off,x:e.clientX,y:e.clientY}}
 
 /* ---- 멍팡 (애니팡 스타일) ---- */
@@ -1822,7 +1852,7 @@ function sichTap(r,c){
   if(!sichFindPair()){M.busy=true;setTimeout(()=>{sichShuffle(false);M.busy=false},350)}
 }
 window.__mini={get M(){return M},pair:()=>sichFindPair(),tap:sichTap,swap:pangSwap,move:()=>{const G2=M.grid;for(let r=0;r<7;r++)for(let c=0;c<7;c++)for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(r2>6||c2>6)continue;const a=G2[r][c],b=G2[r2][c2];G2[r][c]=b;G2[r2][c2]=a;const ok=pangRuns().length>0;G2[r][c]=a;G2[r2][c2]=b;if(ok)return[{r:r,c:c},{r:r2,c:c2}]}return null}};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-play]');if(b)openMini(b.dataset.play)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-play]');if(b)playMini(b.dataset.play);const sh=e.target.closest&&e.target.closest('[data-brag]');if(sh)openBrag(sh.dataset.brag)});
 (function(){
   const bd=$('mBoard');let down=null;
   bd.addEventListener('pointerdown',e=>{if(!M)return;e.preventDefault();const p=mCell(e);
